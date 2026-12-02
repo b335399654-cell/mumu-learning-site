@@ -2,8 +2,8 @@
 const STAGES = [
   { num: "阶段 1", title: "Agent 常用操作与高效习惯", status: "done", label: "已完成" },
   { num: "阶段 2", title: "研发基础与大模型底层原理", status: "done", label: "已完成" },
-  { num: "阶段 3", title: "建个人学习站与 UI 打磨", status: "active", label: "进行中" },
-  { num: "阶段 4", title: "Git 与 GitHub 版本控制", status: "todo", label: "待开始" },
+  { num: "阶段 3", title: "建个人学习站与 UI 打磨", status: "done", label: "已完成" },
+  { num: "阶段 4", title: "Git 与 GitHub 版本控制", status: "active", label: "进行中" },
   { num: "阶段 5", title: "项目部署上线与自动更新", status: "todo", label: "待开始" },
   { num: "阶段 6", title: "长期项目管理、Skill 与子 Agent", status: "todo", label: "待开始" }
 ];
@@ -111,15 +111,15 @@ const NOTES = [
     id: "stage3-building-site",
     stage: "阶段 3",
     date: "2026-12-02",
-    title: "木木的学习站 1.0：用冷灰群青设计规范去掉“AI 味”",
-    summary: "正在进行中——定稿 PRD 与 60-30-10 配色规范（860px 宽度、1px 细边框、去厚阴影与紫蓝渐变），拆分 index.html / styles.css / app.js 跑通第一版。",
+    title: "木木的学习站 1.0：冷灰群青规范、元素点选改版与聊天实录",
+    summary: "已完成阶段 3——定稿风格 B 规范（860px 宽度、1px 细边框、去厚阴影），用元素点选器将左上角改版为「木」字徽标，并把完整聊天原话拆入独立文件 chat-log.js。",
     sections: [
       {
-        heading: "本阶段学到的设计原则",
+        heading: "本阶段核心收获",
         points: [
-          "用具体的 Design Tokens 参数代替“做得高级一点”，把强调色严格限制在 1 种群青蓝。",
-          "限制最大阅读宽度（860px）并留足上下空白，比堆特效耐看得多。",
-          "初版出来后不直接收工，接下来会用浏览器多尺寸测试和截图标注进行打磨。"
+          "用具体的 Design Tokens 参数代替“做得高级一点”，全站只保留 1 个群青蓝强调色，读着耐看舒服。",
+          "用浏览器元素点选器直接圈出「标题不够大气」，AI 精准改出带「木」字徽标的顶栏，省去翻源码找行。",
+          "贯彻「保留原话、只整理不脑补」习惯，把脱敏后的逐字实录拆进 chat-log.js，方便后续阶段持续追加。"
         ]
       }
     ]
