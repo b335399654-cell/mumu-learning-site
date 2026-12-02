@@ -645,6 +645,7 @@ body.dark .filter-btn.is-selected {
 
 .chat-timeline {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
@@ -727,10 +728,12 @@ body.dark .filter-btn.is-selected {
   background: var(--bg);
   padding: 18px 20px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
 .chat-msg {
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 14px 16px;

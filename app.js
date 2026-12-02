@@ -4,8 +4,8 @@ const STAGES = [
   { num: "阶段 2", title: "研发基础与大模型底层原理", status: "done", label: "已完成" },
   { num: "阶段 3", title: "建个人学习站与 UI 打磨", status: "done", label: "已完成" },
   { num: "阶段 4", title: "Git 与 GitHub 版本控制", status: "done", label: "已完成" },
-  { num: "阶段 5", title: "项目部署上线与自动更新", status: "active", label: "进行中" },
-  { num: "阶段 6", title: "长期项目管理、Skill 与子 Agent", status: "todo", label: "待开始" }
+  { num: "阶段 5", title: "项目部署上线与自动更新", status: "done", label: "已完成" },
+  { num: "阶段 6", title: "长期项目管理、Skill 与子 Agent", status: "done", label: "已完成" }
 ];
 
 const NOTES = [
@@ -140,6 +140,40 @@ const NOTES = [
         ]
       }
     ]
+  },
+  {
+    id: "stage5-deploy-online",
+    stage: "阶段 5",
+    date: "2026-12-02",
+    title: "GitHub Pages 公网部署：从 localhost:8080 到全球可访问与 CI/CD",
+    summary: "把学习站挂上免费的 GitHub Pages，搞懂非商业展示的免费边界，并通过改页脚链接触发 git push 亲眼验证“本地改动、公网自动更新”。",
+    sections: [
+      {
+        heading: "本阶段核心要点",
+        points: [
+          "本地 localhost:8080 只有自己能开且关机即断；GitHub Pages 让云端 24 小时免费托管静态网页。",
+          "免费红线：个人学习展示站长期免费（总容量 1GB / 月流量 100GB 软上限），但不用于电商交易或收集敏感密码。",
+          "解决 git push 凭据卡住问题后，实测提交 69ee19e 后不到一分钟公网网页自动更新生效。"
+        ]
+      }
+    ]
+  },
+  {
+    id: "stage6-skill-subagent",
+    stage: "阶段 6",
+    date: "2026-12-02",
+    title: "Skill 按需加载、AGENTS.md 守则与子 Agent 协作",
+    summary: "分清全局规则、快捷提示词与 Skill 的分工，建好 sync-learning-site 技能包和网站根目录 AGENTS.md，并避开子 Agent“以为必定省钱”的误区。",
+    sections: [
+      {
+        heading: "本阶段实操产出与原则",
+        points: [
+          "渐进式加载：平时只看 Skill 目录简介，用时才读全文和脚本，不在全局文档里塞几万字。",
+          "写好 Skill 必须去毫无历史记忆的全新窗口测试，且把固定动作写进 scripts/ 脚本程序化。",
+          "子 Agent（探索者/执行者/审查者）会带来额外读写开销，只有重任务配合轻量便宜模型才真省钱；小改动由主 Agent 直接做更好。"
+        ]
+      }
+    ]
   }
 ];
 
@@ -200,6 +234,10 @@ function renderStages() {
   const doneCount = STAGES.filter((s) => s.status === "done").length;
   progressSummary.textContent = `已完成 ${doneCount} / ${STAGES.length} 阶段`;
   progressFill.style.width = `${Math.round((doneCount / STAGES.length) * 100)}%`;
+  const progressTrack = progressFill.parentElement;
+  if (progressTrack) {
+    progressTrack.setAttribute("aria-valuenow", String(doneCount));
+  }
 
   stageList.replaceChildren();
   STAGES.forEach((stage) => {
@@ -230,13 +268,16 @@ function renderStages() {
 
 // ==================== 4. 筛选栏与学习笔记卡片 ====================
 function renderFilterBar() {
-  const options = ["全部", "阶段 1", "阶段 2", "阶段 3", "阶段 4"];
+  const options = ["全部", "阶段 1", "阶段 2", "阶段 3", "阶段 4", "阶段 5", "阶段 6"];
   filterBar.replaceChildren();
 
   options.forEach((label) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `filter-btn${activeStageFilter === label ? " is-selected" : ""}`;
+    const isSelected = activeStageFilter === label;
+    btn.className = `filter-btn${isSelected ? " is-selected" : ""}`;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", String(isSelected));
     btn.textContent = label;
     btn.addEventListener("click", () => {
       activeStageFilter = label;
