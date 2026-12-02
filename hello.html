@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>木木的学习站 · 0.1 雏形</title>
+
+  <!-- ==================== 1. CSS：决定页面长什么样、怎么排版 ==================== -->
+  <style>
+    /* 定义一组配色变量：默认是浅色极简阅读风 */
+    :root {
+      --bg: #f6f7f9;
+      --card-bg: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+    }
+
+    /* 当 <body> 加上 dark 类名时，自动切到暗色配色 */
+    body.dark {
+      --bg: #111418;
+      --card-bg: #1b2028;
+      --text: #e6edf3;
+      --muted: #9aa4b2;
+      --accent: #60a5fa;
+      --border: #2d3542;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 0.1s ease, border-color 0.2s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .status {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 2. HTML：决定页面里有什么内容（骨架） ==================== -->
+  <main class="card">
+    <span class="tag">Vibe Coding · 阶段 2 实验</span>
+    <h1>木木的学习站</h1>
+    <p>
+      这是我的第一个本地网页雏形。通过这个小页面，我可以直观看到
+      HTML（骨架）、CSS（样式）和 JS（交互）各自在负责什么。
+    </p>
+
+    <div class="actions">
+      <button id="themeBtn" type="button">切换到暗色模式</button>
+      <button id="checkinBtn" class="primary-btn" type="button">今日学习打卡 +1</button>
+    </div>
+
+    <div id="statusText" class="status">当前打卡次数：0 次</div>
+  </main>
+
+  <!-- ==================== 3. JavaScript：决定点按钮后发生什么（交互） ==================== -->
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    const checkinBtn = document.getElementById("checkinBtn");
+    const statusText = document.getElementById("statusText");
+
+    let count = 0;
+
+    // 交互 1：点击切换亮色 / 暗色模式
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      themeBtn.textContent = isDark ? "切换到浅色模式" : "切换到暗色模式";
+    });
+
+    // 交互 2：点击累计学习打卡次数
+    checkinBtn.addEventListener("click", () => {
+      count += 1;
+      statusText.textContent = `当前打卡次数：${count} 次`;
+    });
+  </script>
+
+</body>
+</html>

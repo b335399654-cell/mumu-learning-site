@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>木木的学习站 · 从 0 到 1 学 Vibe Coding</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">木</span>
+        <span class="brand-text">
+          <span class="brand-name">木木的学习站</span>
+          <span class="brand-sub">VIBE CODING · 0→1</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#progress">学习进度</a>
+        <a href="#notes">学习记录</a>
+        <a href="#chatlog">聊天实录</a>
+        <a href="#about">关于我</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="切换浅色或暗色主题">
+          暗色模式
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- 首屏简介 -->
+    <section class="hero">
+      <p class="eyebrow">Vibe Coding 学习日志 · 从 0 到 1</p>
+      <h1>用自然语言与 AI 协作，把想法一步步做成真产品</h1>
+      <p class="hero-desc">
+        你好，我是木木。从网页版对话和 Codex 起步，正在系统记录自己学习 AI Agent、前端三件套、Git 与部署上线的全过程——不抄空壳模板，只写学完测过的真笔记。
+      </p>
+
+      <div class="hero-bar">
+        <div class="checkin-box">
+          <button id="checkinBtn" class="btn-primary" type="button">今日学习打卡 +1</button>
+          <span id="checkinStatus" class="checkin-status">已累计打卡 0 次（存在本机浏览器）</span>
+        </div>
+        <a class="btn-ghost" href="#notes">查看学习记录 ↓</a>
+      </div>
+    </section>
+
+    <!-- 6 阶段学习总进度 -->
+    <section id="progress" class="section">
+      <div class="section-head">
+        <h2>从 0 到 1 学习进度</h2>
+        <span id="progressSummary" class="section-meta">已完成 2 / 6 阶段</span>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuenow="2" aria-valuemin="0" aria-valuemax="6">
+        <div id="progressFill" class="progress-fill" style="width: 33.3%"></div>
+      </div>
+
+      <ol id="stageList" class="stage-grid"></ol>
+    </section>
+
+    <!-- 学习记录区 -->
+    <section id="notes" class="section">
+      <div class="section-head">
+        <h2>我学过什么（学习记录）</h2>
+        <span class="section-meta">点击任意卡片查看详细复盘</span>
+      </div>
+
+      <div id="filterBar" class="filter-bar" role="tablist" aria-label="按学习阶段筛选"></div>
+      <div id="notesGrid" class="notes-grid"></div>
+    </section>
+
+    <!-- 聊天实录（完整原话时间线） -->
+    <section id="chatlog" class="section">
+      <div class="section-head">
+        <h2>聊天实录（完整原话时间线）</h2>
+        <span id="chatSummary" class="section-meta">点击各幕标题展开原话</span>
+      </div>
+
+      <div class="chat-toolbar">
+        <input
+          id="chatSearch"
+          class="chat-search"
+          type="search"
+          placeholder="搜索原话关键词（如 KV Cache、不踏实、2.1、标题）..."
+          aria-label="搜索聊天实录关键词"
+        />
+        <div class="chat-actions">
+          <button id="onlyMumuBtn" class="filter-btn" type="button">只看木木原话</button>
+          <button id="expandAllChats" class="btn-ghost btn-sm" type="button">全部展开</button>
+          <button id="collapseAllChats" class="btn-ghost btn-sm" type="button">全部收起</button>
+        </div>
+      </div>
+
+      <div id="chatTimeline" class="chat-timeline"></div>
+    </section>
+
+    <!-- 关于我与学习原则 -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <h2>关于我与学习原则</h2>
+        <span class="section-meta">边学边实战的四个底线习惯</span>
+      </div>
+
+      <div class="about-card">
+        <p>
+          这个学习站本身就是我在阶段 3 的实战作品：从零写出需求文档（PRD）和冷灰群青设计规范，用 Plan 模式对齐再分模块实现，每学完一步就及时存档验收。
+        </p>
+        <ul class="principle-list">
+          <li><strong>先问后干，Plan 先行</strong>：复杂改动先让 AI 反问对齐思路、出方案确认后再动手。</li>
+          <li><strong>决定落盘，防失忆</strong>：确认过的风格与边界直接写进项目文档，不把重要记忆留在聊天里。</li>
+          <li><strong>讲透再过，不赶进度</strong>：每学一个小概念就拿真实场景做微验证，搞懂因果再往下走。</li>
+          <li><strong>公开学习，持续迭代</strong>：接下来会陆续补上 Git 存档与公网自动部署（CI/CD）。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>木木的学习站 · 记录从 0 到 1 的每一步</span>
+      <span class="footer-links">
+        <a href="#top">回到顶部</a>
+        <span aria-hidden="true">·</span>
+        <span class="muted-placeholder">GitHub 仓库（阶段 4 绑定）</span>
+      </span>
+    </div>
+  </footer>
+
+  <!-- 笔记详情阅读弹窗 -->
+  <div id="noteModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span id="modalBadge" class="badge">阶段</span>
+        <button id="modalClose" class="modal-close" type="button" aria-label="关闭阅读弹窗">关闭 ✕</button>
+      </div>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p id="modalDate" class="modal-date"></p>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./chat-log.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
