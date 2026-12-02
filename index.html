@@ -60,6 +60,28 @@
       <ol id="stageList" class="stage-grid"></ol>
     </section>
 
+    <!-- 全站搜索 -->
+    <section class="search-band" aria-label="全站搜索">
+      <div class="global-search-row">
+        <input
+          id="globalSearch"
+          class="chat-search"
+          type="search"
+          placeholder="全站搜索笔记卡片与聊天实录（如 KV Cache、Git、不踏实、2.1）..."
+          aria-label="全站搜索学习笔记与聊天实录"
+        />
+        <button id="clearSearchBtn" class="btn-ghost btn-sm" type="button" hidden>清空</button>
+      </div>
+      <div id="searchMeta" class="search-meta" hidden>
+        <span id="searchSummary" class="search-summary"></span>
+        <span class="search-jumps">
+          <a href="#notes">查看命中笔记</a>
+          <span aria-hidden="true">·</span>
+          <a href="#chatlog">查看命中实录</a>
+        </span>
+      </div>
+    </section>
+
     <!-- 学习记录区 -->
     <section id="notes" class="section">
       <div class="section-head">

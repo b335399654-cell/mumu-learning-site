@@ -288,12 +288,43 @@ function renderFilterBar() {
   });
 }
 
-function renderNotes() {
-  const list = activeStageFilter === "全部"
-    ? NOTES
-    : NOTES.filter((n) => n.stage === activeStageFilter);
+const globalSearch = document.getElementById("globalSearch");
+const clearSearchBtn = document.getElementById("clearSearchBtn");
+const searchMeta = document.getElementById("searchMeta");
+const searchSummary = document.getElementById("searchSummary");
 
+function noteMatchesKeyword(note, kw) {
+  if (!kw) return true;
+  if (note.title.toLowerCase().includes(kw)) return true;
+  if (note.summary.toLowerCase().includes(kw)) return true;
+  return note.sections.some(
+    (s) =>
+      s.heading.toLowerCase().includes(kw) ||
+      s.points.some((pt) => pt.toLowerCase().includes(kw))
+  );
+}
+
+function getFilteredNotes() {
+  const kw = searchKeyword.trim().toLowerCase();
+  return NOTES.filter((n) => {
+    if (activeStageFilter !== "全部" && n.stage !== activeStageFilter) return false;
+    return noteMatchesKeyword(n, kw);
+  });
+}
+
+function renderNotes() {
+  const list = getFilteredNotes();
   notesGrid.replaceChildren();
+
+  if (list.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "chat-empty";
+    empty.style.gridColumn = "1 / -1";
+    empty.textContent = "没有找到匹配该关键词的学习笔记卡片，试试换个词或点“清空”。";
+    notesGrid.append(empty);
+    return;
+  }
+
   list.forEach((note) => {
     const card = document.createElement("button");
     card.type = "button";
@@ -501,6 +532,58 @@ function renderRichText(container, rawText) {
       continue;
     }
 
+    if (
+      trimmed.startsWith("|") &&
+      i + 1 < lines.length &&
+      /^\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1].trim())
+    ) {
+      const parseRow = (rowStr) =>
+        rowStr
+          .trim()
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((c) => c.trim());
+
+      const headers = parseRow(trimmed);
+      i += 2;
+      const bodyRows = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        bodyRows.push(parseRow(lines[i]));
+        i += 1;
+      }
+
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      const table = document.createElement("table");
+      const thead = document.createElement("thead");
+      const headTr = document.createElement("tr");
+      headers.forEach((h) => {
+        const th = document.createElement("th");
+        appendInlineNodes(th, h);
+        headTr.append(th);
+      });
+      thead.append(headTr);
+      table.append(thead);
+
+      if (bodyRows.length > 0) {
+        const tbody = document.createElement("tbody");
+        bodyRows.forEach((cells) => {
+          const tr = document.createElement("tr");
+          headers.forEach((_, idx) => {
+            const td = document.createElement("td");
+            appendInlineNodes(td, cells[idx] || "");
+            tr.append(td);
+          });
+          tbody.append(tr);
+        });
+        table.append(tbody);
+      }
+      wrap.append(table);
+      container.append(wrap);
+      continue;
+    }
+
     const pLines = [];
     while (
       i < lines.length &&
@@ -510,7 +593,12 @@ function renderRichText(container, rawText) {
       !/^#{2,4}\s+/.test(lines[i].trim()) &&
       !lines[i].trim().startsWith(">") &&
       !/^[-*]\s+/.test(lines[i].trim()) &&
-      !/^\d+\.\s+/.test(lines[i].trim())
+      !/^\d+\.\s+/.test(lines[i].trim()) &&
+      !(
+        lines[i].trim().startsWith("|") &&
+        i + 1 < lines.length &&
+        /^\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1].trim())
+      )
     ) {
       pLines.push(lines[i].trim());
       i += 1;
@@ -628,16 +716,64 @@ function renderChatTimeline() {
   }
 }
 
+function updateSearchSummary() {
+  const kw = searchKeyword.trim();
+  const hasKw = kw.length > 0;
+  clearSearchBtn.hidden = !hasKw;
+  searchMeta.hidden = !hasKw;
+  if (!hasKw) return;
+
+  const noteHits = getFilteredNotes().length;
+  const acts = Array.isArray(window.CHAT_TIMELINE) ? window.CHAT_TIMELINE : [];
+  const lower = kw.toLowerCase();
+  const chatHits = acts.reduce(
+    (sum, a) =>
+      sum +
+      a.messages.filter(
+        (m) => (!onlyMumu || m.role === "mumu") && m.text.toLowerCase().includes(lower)
+      ).length,
+    0
+  );
+
+  searchSummary.replaceChildren(
+    document.createTextNode("关键词 "),
+    (() => {
+      const s = document.createElement("strong");
+      s.textContent = `“${kw}”`;
+      return s;
+    })(),
+    document.createTextNode(`：命中 ${noteHits} 篇笔记卡片 · ${chatHits} 条聊天实录`)
+  );
+}
+
+function setSearchKeyword(value) {
+  searchKeyword = value;
+  if (globalSearch.value !== value) globalSearch.value = value;
+  if (chatSearch.value !== value) chatSearch.value = value;
+  renderNotes();
+  renderChatTimeline();
+  updateSearchSummary();
+}
+
 function initChatControls() {
   onlyMumuBtn.addEventListener("click", () => {
     onlyMumu = !onlyMumu;
     onlyMumuBtn.classList.toggle("is-selected", onlyMumu);
     renderChatTimeline();
+    updateSearchSummary();
+  });
+
+  globalSearch.addEventListener("input", (e) => {
+    setSearchKeyword(e.target.value);
   });
 
   chatSearch.addEventListener("input", (e) => {
-    searchKeyword = e.target.value;
-    renderChatTimeline();
+    setSearchKeyword(e.target.value);
+  });
+
+  clearSearchBtn.addEventListener("click", () => {
+    setSearchKeyword("");
+    globalSearch.focus();
   });
 
   expandAllChats.addEventListener("click", () => {
@@ -660,3 +796,4 @@ renderFilterBar();
 renderNotes();
 initChatControls();
 renderChatTimeline();
+updateSearchSummary();
