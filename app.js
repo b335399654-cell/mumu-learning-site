@@ -3,8 +3,8 @@ const STAGES = [
   { num: "阶段 1", title: "Agent 常用操作与高效习惯", status: "done", label: "已完成" },
   { num: "阶段 2", title: "研发基础与大模型底层原理", status: "done", label: "已完成" },
   { num: "阶段 3", title: "建个人学习站与 UI 打磨", status: "done", label: "已完成" },
-  { num: "阶段 4", title: "Git 与 GitHub 版本控制", status: "active", label: "进行中" },
-  { num: "阶段 5", title: "项目部署上线与自动更新", status: "todo", label: "待开始" },
+  { num: "阶段 4", title: "Git 与 GitHub 版本控制", status: "done", label: "已完成" },
+  { num: "阶段 5", title: "项目部署上线与自动更新", status: "active", label: "进行中" },
   { num: "阶段 6", title: "长期项目管理、Skill 与子 Agent", status: "todo", label: "待开始" }
 ];
 
@@ -123,6 +123,23 @@ const NOTES = [
         ]
       }
     ]
+  },
+  {
+    id: "stage4-git-github",
+    stage: "阶段 4",
+    date: "2026-12-02",
+    title: "Git 与 GitHub：本地历史快照、Diff 对比、回滚与分支合并",
+    summary: "亲眼看清快照存在隐藏文件夹 .git 里，演练了故意改乱标题再 git diff 对比、git restore 一键复原，并学会用分支安全改版后合回 main 推送上云。",
+    sections: [
+      {
+        heading: "本阶段实操闭环",
+        points: [
+          "建立 .gitignore 忽略清单挡住 .DS_Store 与 .env 密钥文件，本地署名采用 GitHub 匿名邮箱。",
+          "理解并实测 git diff 照妖镜和 git restore 后悔药，改坏页面一秒回到上一笔提交。",
+          "通过 feat/stage3-done 分支安全更新阶段进度后合并回 main，并公开推送至 GitHub 仓库。"
+        ]
+      }
+    ]
   }
 ];
 
@@ -213,7 +230,7 @@ function renderStages() {
 
 // ==================== 4. 筛选栏与学习笔记卡片 ====================
 function renderFilterBar() {
-  const options = ["全部", "阶段 1", "阶段 2", "阶段 3"];
+  const options = ["全部", "阶段 1", "阶段 2", "阶段 3", "阶段 4"];
   filterBar.replaceChildren();
 
   options.forEach((label) => {
